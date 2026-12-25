@@ -1,86 +1,121 @@
-# C++ Learning Roadmap
+# C++ OOP Practice
 
-This repository is a structured path to learn modern C++ from zero to advanced. Follow the stages in order; each stage lists key topics, practice tasks, and suggested resources.
+This repository is a collection of small C++ exercises used to practice object-oriented programming concepts.
 
-## Stage 0: Setup
-- Install a recent compiler (GCC/Clang/MSVC) and a debugger (gdb/lldb/VS debugger).
-- Pick an editor/IDE with LSP support (VS Code + clangd) and enable warnings: `-Wall -Wextra -Werror -pedantic`.
-- Learn to build with `g++ file.cpp -std=c++20 -Wall -Wextra -pedantic -O0 -g` and run under a debugger.
+## Project files
 
-## Stage 1: Basics
-- Syntax: main function, statements, expressions, I/O (`std::cin`, `std::cout`), namespaces.
-- Types: integers, floating point, `bool`, `char`, `auto`, `const`, `constexpr` basics.
-- Control flow: `if`, `switch`, loops, `break`/`continue`.
-- Functions: parameters, return values, overloading, default args, pass-by-value vs reference.
-- Practice: build a temperature converter, simple calculator, and number guessing game.
+- `main.cpp` — A simple `BankAccount` class that demonstrates encapsulation and basic account operations.
+- `hello.cpp` — A basic C++ program that prints `Hello World`.
+- `README.md` — Progress notes and practice information.
 
-## Stage 2: Fundamental Data Structures
-- Arrays, `std::vector`, `std::string`, `std::array`, iterators, range-for.
-- Algorithms intro: `std::sort`, `std::find`, `std::accumulate` (via `<algorithm>`).
-- Error handling: return codes vs `assert` vs exceptions; basic exception safety.
-- Practice: implement a todo list in memory; frequency counter using `std::map`.
+## Current exercise: BankAccount
 
-## Stage 3: Memory & RAII
-- Stack vs heap, `new`/`delete` pitfalls, RAII principle, destructors.
-- Smart pointers: `std::unique_ptr`, `std::shared_ptr`, `std::weak_ptr`; ownership semantics.
-- Resource management patterns: pImpl, copy/move semantics, rule of 0/3/5.
-- Practice: wrap a file handle class with RAII; build a simple memory-safe linked list.
+`main.cpp` defines a `BankAccount` class with:
 
-## Stage 4: Object-Oriented C++
-- Classes/structs, access specifiers, constructors/destructors, `this`.
-- Inheritance, virtual functions, overriding, abstract classes, interfaces.
-- Polymorphism vs composition, slicing, `final`/`override` keywords.
-- Practice: design a small shape hierarchy with area/perimeter; plug-in style logger using interfaces.
+- A private account owner name
+- A private balance
+- A constructor
+- Deposit and withdrawal methods
+- A method for reading the balance
 
-## Stage 5: Templates & Generic Programming
-- Function and class templates, type deduction, template specialization, concepts (C++20).
-- STL containers deeper: `std::list`, `std::deque`, `std::unordered_map`, `std::variant`, `std::optional`.
-- Iterators and ranges (C++20): views, pipelines, custom iterators.
-- Practice: write a type-safe math vector template; generic `transform_reduce`-style utility.
+Example behavior:
 
-## Stage 6: Concurrency
-- Threads (`std::thread`), mutexes/locks (`std::mutex`, `std::lock_guard`), condition variables.
-- Atomics basics, memory ordering intuition; thread-safe data sharing patterns.
-- Tasks/futures (`std::async`), packaged tasks, thread pools conceptually.
-- Practice: build a multithreaded producer-consumer queue; parallel word count using threads.
+1. Create an account with a balance of `10000`
+2. Deposit `5000`
+3. Withdraw `3000`
+4. Display the resulting balance
 
-## Stage 7: Advanced Patterns & Tooling
-- Move semantics mastery, perfect forwarding, `std::forward`, `std::move` correctness.
-- Error handling at scale: strong exception safety, `std::expected` patterns, outcome types.
-- Compile-time techniques: `constexpr` functions, `consteval`, metaprogramming with `std::integer_sequence`.
-- Performance: profiling, `-O` levels, measuring with `chrono`, cache-aware thinking.
-- Build systems: CMake basics, organizing libraries, interface vs static/shared targets.
-- Practice: header-only utility library with concepts; small CMake project with unit tests.
+## Build and run
 
-## Stage 8: Testing & Quality
-- Unit testing with Catch2 or GoogleTest; property-based testing (rapidcheck/approval testing basics).
-- Static analysis: clang-tidy, cppcheck; formatters: clang-format.
-- Sanitizers: address/UB/thread sanitizers; how to compile and interpret findings.
-- CI basics: set up a simple workflow (GitHub Actions) to build and test.
+From the repository directory:
 
-## Stage 9: Ecosystem & Real Projects
-- Networking options: ASIO/Boost.Asio; REST/gRPC clients; filesystem library.
-- Serialization: `nlohmann::json`, protobuf basics.
-- GUI options: Qt/ImGui; game dev intro with SDL2 or SFML.
-- Practice: build one mid-size project (e.g., CLI password manager, simple chat server) applying tests and CI.
+```bash
+g++ main.cpp -std=c++20 -Wall -Wextra -Wpedantic -o main
+./main
+```
 
-## Study Routine
-- Daily: 30–60 minutes coding exercises; rotate topics weekly.
-- Weekly: one small project or feature; write tests and run sanitizers.
-- Monthly: read one C++ Core Guidelines section; refactor an old project using new techniques.
+Compile the introductory example with:
 
-## Reference Links (start here)
-- C++ Core Guidelines: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
-- cppreference (language/library reference): https://en.cppreference.com
-- Compiler explorer (inspect assembly): https://godbolt.org
-- Sanitizers overview: https://github.com/google/sanitizers
+```bash
+g++ hello.cpp -std=c++20 -Wall -Wextra -Wpedantic -o hello
+./hello
+```
 
-## How to Use This Repo
-- Create subfolders per stage (e.g., `stage1-basics`, `stage2-data-structures`) and store your practice code.
-- Document your learnings in `NOTES.md` per stage; log commands and sanitizer findings.
-- Add tests early; keep a `CMakeLists.txt` at repo root as projects grow.
+## Code evaluation
 
-## Contribution Guidelines
-- Prefer modern C++20/23 constructs; avoid raw pointers unless teaching ownership.
-- Keep examples minimal and focused; pair every concept with a runnable sample.
-- Run with `-Wall -Wextra -Wpedantic -fsanitize=address,undefined` during learning builds.
+### What is done well
+
+- The `BankAccount` data is private, which demonstrates encapsulation.
+- The constructor initializes the account state.
+- Invalid deposits and withdrawals are handled.
+- Withdrawal is limited to the available balance.
+- The sample in `main()` clearly shows the class being used.
+
+### Areas for improvement
+
+- Avoid `using namespace std;` in larger programs; qualify types such as `std::string` and `std::cout` explicitly.
+- Constructor parameters should be passed efficiently: `const std::string& name` and `double balance`.
+- Use `double` instead of `float` for monetary values.
+- Use an initializer list in the constructor:
+
+  ```cpp
+  BankAccount(const std::string& name, double balance)
+      : name(name), balance(balance) {}
+  ```
+
+- Mark inspection methods as `const`, such as `double getBalance() const`.
+- Methods that do not expose a meaningful balance value could return `void`.
+- Replace semicolons after function and `if`/`else` blocks, where they are not required.
+- Use clearer, user-friendly output spelling: `Invalid amount` and `Not enough balance`.
+- Print the account name or a transaction amount for easier-to-understand output.
+- Validate the constructor balance so a newly created account cannot have a negative balance.
+- Add a minimum balance or overdraft rule only if the exercise requirements call for it.
+
+### Suggested practice improvements
+
+1. Add a getter for the account name.
+2. Define a setter or update method for the name only if name changes should be allowed.
+3. Prevent negative and zero transaction amounts consistently.
+4. Add unit tests for deposit and withdrawal edge cases:
+   - Negative deposit
+   - Zero deposit
+   - Withdrawal larger than the balance
+   - Negative withdrawal
+   - Multiple transactions
+5. Refactor repeated formatting with a small `printBalance()` or `showDetails()` method.
+
+## Learning goals
+
+This exercise helps practice:
+
+- Classes and objects
+- Constructors
+- Access modifiers
+- Encapsulation
+- Methods and member variables
+- Input validation
+- Basic C++ I/O
+
+## Recommended next exercises
+
+- Create a `Student` class with marks and grade calculation.
+- Create a `Shape` base class with `Circle` and `Rectangle` derived classes.
+- Practice constructors and destructors with a `Resource` class.
+- Use `std::unique_ptr` or `std::shared_ptr` to practice ownership.
+- Implement a small library-management system using composition.
+
+## Quality checks
+
+During development, use:
+
+```bash
+g++ main.cpp -std=c++20 -Wall -Wextra -Wpedantic -fsanitize=address,undefined -g -o main
+./main
+```
+
+For larger exercises, prefer organizing code into:
+
+- `include/` for headers
+- `src/` for implementation files
+- `tests/` for unit tests
+- A `CMakeLists.txt` build file
